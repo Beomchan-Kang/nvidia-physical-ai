@@ -202,10 +202,10 @@ flowchart LR
 | # | 출력 → 입력 | 뜻 |
 |---|---|---|
 | B1 | ROS2 Context · `Context` → Subscribe Twist · `Context` | 어느 지역 방송을 들을지 |
-| B2 | Subscribe Twist · `Linear Velocity` → Scale · `Value` | 선속도를 단위 변환기로 |
-| B3 | Scale · `Result` → Break(위) · `Tuple` | 변환된 선속도 묶음을 뜯기 |
+| B2 | Subscribe Twist · `Linear Velocity` → Scale To/From Stage Units (입력) | 선속도를 단위 변환기로 |
+| B3 | Scale · `Result` → Break 3-Vector(위) (입력) | 변환된 선속도 묶음을 뜯기 |
 | B4 | Break(위) · `X` → Differential · `Linear Velocity` | 앞뒤 속도 |
-| B5 | Subscribe Twist · `Angular Velocity` → Break(아래) · `Tuple` | 각속도 묶음을 뜯기 |
+| B5 | Subscribe Twist · `Angular Velocity` → Break 3-Vector(아래) (입력) | 각속도 묶음을 뜯기 |
 | B6 | Break(아래) · `Z` → Differential · `Angular Velocity` | 제자리 회전 속도 |
 | B7 | Differential · `Velocity Command` → Articulation · `Velocity Command` | 두 바퀴 속도 |
 
