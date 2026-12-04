@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>기술 분석 노트 · 논문 · 신기술</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/papers.css">
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <b>기술 분석 노트</b><span class="sp"></span><a href="../index.html">학습 앱</a>
+</div></div>
+<main>
+<h1>논문 · 신기술 분석 노트</h1>
+<p class="sub">Physical AI · 로봇 시뮬레이션 관련 새 논문과 기술을 한글로 분석하고, Isaac Sim / Isaac Lab에서 직접 해 보는 방법까지 정리합니다.</p>
+
+<div class="note"><b>각 노트의 구성</b>
+한눈에 요약 → 문제 정의 → 용어 → 방법(수식은 숫자 예제와 함께) → 실험 결과 → 이전 연구와 비교 → 비판적 분석 → <b>Isaac Sim/Lab에서 해 보기</b>(터미널 구분 명령어) → 셀프 체크 퀴즈 → 출처</div>
+
+<div class="list">
+  <a class="item card" href="2612.03411-usdcraft-v2.html">
+    <div class="meta"><span class="chip">2026-12-02</span><span class="chip">arXiv:2612.03411</span><span class="chip">NVIDIA</span><span class="chip">에셋 생성</span><span class="chip">변형체</span><span class="chip">에이전트</span></div>
+    <div class="t">USDCraft v2 — 물리 타입 부품 프로그램과 자기개선 하네스로 만드는 일상 물체 시뮬레이션 에셋</div>
+    <p>코딩 에이전트가 부품마다 rigid/rod/shell/volume 타입을 붙여 Isaac Sim용 OpenUSD 에셋을 생성. 시뮬레이션 실패를 공유 하네스 규칙으로 축적해 변형 물체 행동 성공률 90.0%(기존 최고 50.1%), 실로봇 전이 65~85%.</p>
+  </a>
+</div>
+
+<footer>새 노트는 <code>papers/</code> 폴더에 <code>arXiv번호-짧은이름.html</code>로 추가하고 이 목록에 카드를 하나 더합니다. 실습 코드는 <code>papers/code/</code>.</footer>
+</main>
+</body>
+</html>
