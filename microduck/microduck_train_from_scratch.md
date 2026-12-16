@@ -108,7 +108,56 @@ df -h ~
 - 코스는 **Isaac Sim 6.2** 기준입니다. 지금 노트북의 `~/nvidia_dli/isaacsim` 은 다른 버전(5.x)일 수 있어서 **메뉴 이름/위치가 다를 수 있습니다** (지난번 "Show By Type에 Physics가 없다"도 이런 차이일 가능성이 있음).
 - 기존 설치는 그대로 두고 6.2를 **별도 폴더 `~/isaacsim`**에 설치하는 걸 권장합니다.
 
-### A-1. Isaac Sim 6.2 설치
+### A-1a. (추천) Isaac Sim 6.2를 파이썬 가상환경(venv)에 설치
+기존 버전을 그대로 두고 6.2만 따로 쓰고 싶으면 이 방법을 씁니다. Isaac Sim 6.2는 PyPI 패키지 `isaacsim==6.2.0.0`(Python **3.12** 전용)로도 배포됩니다.
+
+🖥️ **[호스트 터미널]** venv 도구 설치 (Ubuntu 24.04 기본 파이썬이 3.12):
+
+```bash
+sudo apt install -y python3.12-venv
+```
+
+가상환경 만들기 (폴더 이름 `~/isaacsim62_env`):
+
+```bash
+python3.12 -m venv ~/isaacsim62_env
+```
+
+가상환경 켜기 (프롬프트 앞에 `(isaacsim62_env)` 가 붙음):
+
+```bash
+source ~/isaacsim62_env/bin/activate
+```
+
+pip 업그레이드:
+
+```bash
+pip install --upgrade pip
+```
+
+Isaac Sim 6.2 설치 (용량이 커서 수십 분 걸릴 수 있음):
+
+```bash
+pip install "isaacsim[all,extscache]==6.2.0.0" --extra-index-url https://pypi.nvidia.com
+```
+
+실행 (첫 실행 때 EULA 동의를 물으면 `Yes` 입력, 셰이더 캐시 생성으로 몇 분 걸림):
+
+```bash
+isaacsim
+```
+
+| zip 설치 방식 | venv 방식 |
+|---|---|
+| `cd ~/isaacsim` → `./isaac-sim.sh` | `source ~/isaacsim62_env/bin/activate` → `isaacsim` |
+| `./python.sh 스크립트.py` | `python 스크립트.py` (venv 켠 상태에서) |
+| `./post_install.sh` | 필요 없음 |
+
+- 매번 **새 터미널을 열 때마다 `source ~/isaacsim62_env/bin/activate`** 부터 실행합니다. 끄려면 `deactivate`.
+- 기존 버전(`~/nvidia_dli/isaacsim`)은 venv를 끈 터미널에서 예전처럼 쓰면 됩니다. 서로 영향을 주지 않습니다.
+- 지울 때는 `rm -rf ~/isaacsim62_env` 로 폴더만 삭제하면 끝.
+
+### A-1. (대안) zip으로 설치
 
 🌐 **[브라우저]** 아래 파일을 받아 `~/Downloads`에 저장 (공식 문서의 링크):
 `https://downloads.isaacsim.nvidia.com/isaac-sim-standalone-6.2.0-linux-x86_64.zip`
