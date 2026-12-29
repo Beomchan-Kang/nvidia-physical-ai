@@ -3,7 +3,7 @@ Idempotent: removes earlier nca pages/modules before inserting. Run: python3 too
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "nca"))
-import content_a, content_b, content_c, practice
+import content_a, content_b, content_c, practice, generated
 
 HTML = os.path.join(ROOT, "index.html")
 s = open(HTML, encoding="utf8").read()
@@ -71,8 +71,22 @@ for k, p in enumerate(practice.P):
                "rv": p["rev"][1], "rve": p["rev"][0]})
 D["NQ"] = NQ
 
+# app-authored extra questions -> DATA.NX
+TP = {"S1": "n501", "S2": "n502", "S3": "n503"}
+NX = []
+for k, x in enumerate(generated.X):
+    tk = x["task"]; pid = TP.get(tk) or "n%s0%s" % tuple(tk.split("."))
+    assert pid in ids, pid
+    NX.append({"id": "ncx:X%02d" % (k + 1), "n": "X%02d" % (k + 1), "tk": tk, "p": pid, "d": "ncx", "fx": 1, "g": 1,
+               "t": x["t"][1], "te": x["t"][0], "q": x["q"][1], "qe": x["q"][0],
+               "o": [o[1] for o in x["o"]], "oe": [o[0] for o in x["o"]], "a": x["a"],
+               "e": x["r"][x["a"]][1], "ee": x["r"][x["a"]][0],
+               "r": [r[1] for r in x["r"]], "re": [r[0] for r in x["r"]],
+               "rv": "앱에서 추가 생성한 문제 · 과제 " + tk, "rve": "App-generated question · task " + tk})
+D["NX"] = NX
+
 out = s[:i] + json.dumps(D, ensure_ascii=False, separators=(",", ":")) + s[end:]
 open(HTML, "w", encoding="utf8").write(out)
-print(len(pages), "NCA pages,", len(mods), "modules,", len(NQ), "practice questions embedded")
+print(len(pages), "NCA pages,", len(mods), "modules,", len(NQ), "practice +", len(NX), "generated questions embedded")
 missing = [k for m in mods for k in m["keys"] if k not in T]
 if missing: print("term keys not in glossary (dropped):", sorted(set(missing)))
